@@ -72,7 +72,7 @@
             <td>{{ item.created_at }}</td>
             <td>
               <button v-if="item.paused" class="btn btn-secondary btn-sm" disabled>
-                Приостановлено: {{ formatDate(item.paused.substr(0, 10)) }}
+                Приостановлено: {{ formatDate(pausedDate(item.paused)) }}
               </button>
 
               <button v-else class="btn btn-warning btn-sm" @click="pauseService(item)">
@@ -80,10 +80,10 @@
               </button>
 
               <a @click="editEnrollment(item)" class="ms-4 me-2">
-                <img data-v-7847d557="" src="/src/assets/images/icons/pen.png" height="22">
+                <img src="@/assets/images/icons/pen.png" height="22">
               </a>
-              <a @click="removeEnrollment(item)" class="mx-3"> <img data-v-7847d557=""
-                  src="/src/assets/images/icons/delete.png" height="22">
+              <a @click="removeEnrollment(item)" class="mx-3"> <img
+                  src="@/assets/images/icons/delete.png" height="22">
               </a>
             </td>
           </tr>
@@ -273,6 +273,11 @@ export default {
   },
 
   methods: {
+    // paused приходит строкой "Y-m-d H:i:s"; старый backend отдавал объект {date, timezone}
+    pausedDate(paused) {
+      const s = typeof paused === "string" ? paused : paused?.date;
+      return s ? s.substring(0, 10) : "";
+    },
     toggleModal(selector) {
       document.querySelector(selector)?.classList.toggle("d-none");
     },
@@ -299,7 +304,7 @@ export default {
           .then((res) => {
             this.clientsLoading = false;
             console.log(res);
-            this.clients = res.data.users ?? [];
+            this.clients = res?.data?.users ?? [];
           })
       } catch (e) {
         this.clientsLoading = false;
