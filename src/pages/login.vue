@@ -132,7 +132,7 @@ export default {
     },
 
     getToken() {
-      this.statusReg = !this.getCookie('token');
+      this.statusReg = !!this.getCookie('token');
     },
 
     logout() {
