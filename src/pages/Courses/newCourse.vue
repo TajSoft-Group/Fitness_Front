@@ -553,7 +553,7 @@
     },
     mounted() {
       this.getInfo('https://missfitnessbackend.tajsoft.tj/api/coach/all','DataUsers', 1)
-      this.getInfo('https://fitness.abdurazzoq.beget.tech/api/courses/all','cursList', 2)
+      this.getInfo('https://missfitnessbackend.tajsoft.tj/api/courses/all','cursList', 2)
       // this.getInfoUsers()
     },
     watch: {

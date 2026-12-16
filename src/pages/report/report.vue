@@ -86,10 +86,10 @@
               </button>
 
               <a @click="editEnrollment(item)" class="ms-4 me-2">
-                <img data-v-7847d557="" src="/src/assets/images/icons/pen.png" height="22">
+                <img src="@/assets/images/icons/pen.png" height="22">
               </a>
-              <a @click="removeEnrollment(item)" class="mx-3"> <img data-v-7847d557=""
-                  src="/src/assets/images/icons/delete.png" height="22">
+              <a @click="removeEnrollment(item)" class="mx-3"> <img
+                  src="@/assets/images/icons/delete.png" height="22">
               </a>
             </td>
           </tr>
